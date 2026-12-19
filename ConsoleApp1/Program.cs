@@ -10,7 +10,7 @@ public class Program
         int targetNumber = Random.Shared.Next(MinNumber, MaxNumber + 1);
 
         if (!TryReadNumber(
-                $"Enter a number between {MinNumber} and {MaxNumber}: ",
+                $"Masukkan angka {MinNumber}-{MaxNumber}: ",
                 out int guess))
         {
             return;
@@ -19,15 +19,14 @@ public class Program
         while (guess != targetNumber)
         {
             if (!TryReadNumber(
-                    $"WRONG!!!{Environment.NewLine}Try another number between {MinNumber} and {MaxNumber}: ",
+                    $"Salah. Coba angka {MinNumber}-{MaxNumber} lagi: ",
                     out guess))
             {
                 return;
             }
         }
 
-        Console.WriteLine(
-            $"MATCH!!!{Environment.NewLine}The value of n is {targetNumber}");
+        Console.WriteLine($"Benar. Angkanya {targetNumber}.");
     }
 
     private static bool TryReadNumber(string prompt, out int value)
@@ -40,8 +39,7 @@ public class Program
 
             if (input is null)
             {
-                Console.WriteLine(
-                    $"{Environment.NewLine}Input ended before a valid number was entered.");
+                Console.WriteLine("Input berakhir.");
                 value = 0;
                 return false;
             }
@@ -54,7 +52,7 @@ public class Program
             }
 
             Console.Write(
-                $"Invalid input. Enter a whole number between {MinNumber} and {MaxNumber}: ");
+                $"Masukkan bilangan bulat {MinNumber}-{MaxNumber}: ");
         }
     }
 }
