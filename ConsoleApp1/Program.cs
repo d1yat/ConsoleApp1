@@ -1,11 +1,11 @@
 ﻿namespace ConsoleApp1;
 
-static class Program
+public class Program
 {
     private const int MinNumber = 1;
     private const int MaxNumber = 5;
 
-    public static void Main()
+    public static void Main(string[] args)
     {
         int targetNumber = Random.Shared.Next(MinNumber, MaxNumber + 1);
 
