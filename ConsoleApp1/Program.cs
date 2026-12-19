@@ -10,7 +10,7 @@ public class Program
         int targetNumber = Random.Shared.Next(MinNumber, MaxNumber + 1);
 
         if (!TryReadNumber(
-                $"Masukkan angka {MinNumber}-{MaxNumber}: ",
+                string.Format("Masukkan angka {0}-{1}: ", MinNumber, MaxNumber),
                 out int guess))
         {
             return;
@@ -19,14 +19,14 @@ public class Program
         while (guess != targetNumber)
         {
             if (!TryReadNumber(
-                    $"Salah. Coba angka {MinNumber}-{MaxNumber} lagi: ",
+                    string.Format("Salah. Coba angka {0}-{1} lagi: ", MinNumber, MaxNumber),
                     out guess))
             {
                 return;
             }
         }
 
-        Console.WriteLine($"Benar. Angkanya {targetNumber}.");
+        Console.WriteLine(string.Format("Benar. Angkanya {0}.", targetNumber));
     }
 
     private static bool TryReadNumber(string prompt, out int value)
@@ -52,7 +52,7 @@ public class Program
             }
 
             Console.Write(
-                $"Masukkan bilangan bulat {MinNumber}-{MaxNumber}: ");
+                string.Format("Masukkan bilangan bulat {0}-{1}: ", MinNumber, MaxNumber));
         }
     }
 }
