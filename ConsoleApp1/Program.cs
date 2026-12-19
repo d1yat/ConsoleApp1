@@ -58,19 +58,3 @@ public class Program
         }
     }
 }
-
-sealed class Person
-{
-    private static int s_nextId;
-
-    public int Id { get; }
-    public string Name { get; }
-
-    public Person(string name)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(name);
-
-        Id = Interlocked.Increment(ref s_nextId);
-        Name = name;
-    }
-}
